@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadGuard AI - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout fade-in">
+        <div id="sidebar-slot"></div>
+
+        <main class="main-content">
+            <div class="header">
+                <h2>Command Center</h2>
+                <span id="mlStatusBadge" class="status-pill">Checking...</span>
+            </div>
+
+            <section class="glass-panel hero-panel animated-hero">
+                <div class="hero-content">
+                    <h2>Intelligent Road Anomaly Detection</h2>
+                    <p class="text-muted" style="margin:0.75rem 0 1.25rem;line-height:1.6;color:rgba(241,245,249,0.85)">
+                        AI-powered scanning for potholes, cracks, and speed bumps. Built for safer roads and smarter infrastructure monitoring.
+                    </p>
+                    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                        <button class="btn btn-primary" onclick="location.href='camera.html'">
+                            <span class="btn-icon" id="heroCamIcon"></span> Live Camera
+                        </button>
+                        <button class="btn btn-outline" onclick="location.href='upload.html'">
+                            <span class="btn-icon" id="heroUpIcon"></span> Upload Image
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="feature-grid">
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon" id="feat1"></div>
+                    <h4>Real-time detection</h4>
+                    <p>Live camera mode with stabilized results to reduce false flicker.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon" id="feat2"></div>
+                    <h4>YOLOv8 neural engine</h4>
+                    <p>Custom-trained model for pothole, crack, and speed bump classes.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon" id="feat3"></div>
+                    <h4>Scan history</h4>
+                    <p>Every scan logged to your dashboard with confidence scores.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="glass-panel stat-card stat-total">
+                    <span class="stat-icon" id="statIconTotal"></span>
+                    <div class="stat-label">Total Scans</div>
+                    <div id="statTotal" class="stat-number">--</div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill" id="statBarTotal" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card stat-hazard">
+                    <span class="stat-icon" id="statIconHazard"></span>
+                    <div class="stat-label">Hazards Detected</div>
+                    <div id="statHazards" class="stat-number warn">--</div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill stat-bar-warn" id="statBarHazards" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="glass-panel stat-card stat-clear">
+                    <span class="stat-icon" id="statIconClear"></span>
+                    <div class="stat-label">Clear Roads</div>
+                    <div id="statClear" class="stat-number ok">--</div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill stat-bar-ok" id="statBarClear" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding:1.5rem">
+                <h3 style="margin-bottom:1rem">Recent Scans</h3>
+                <div id="historyList"><p class="empty-hint">Loading...</p></div>
+            </div>
+
+            <footer class="app-footer">RoadGuard AI &mdash; Intelligent Road Anomaly Detection System</footer>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if (!requireAuth()) throw new Error('redirect');
+        initPageLayout('dashboard');
+        document.getElementById('heroCamIcon').innerHTML = icon('camera');
+        document.getElementById('heroUpIcon').innerHTML = icon('upload');
+        document.getElementById('feat1').innerHTML = icon('camera');
+        document.getElementById('feat2').innerHTML = icon('scan');
+        document.getElementById('feat3').innerHTML = icon('dashboard');
+        document.getElementById('statIconTotal').innerHTML = icon('dashboard');
+        document.getElementById('statIconHazard').innerHTML = icon('hazard');
+        document.getElementById('statIconClear').innerHTML = icon('check');
+        refreshSystemHealth();
+        loadDashboardStats();
+        setInterval(refreshSystemHealth, 15000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadGuard AI - Register</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .password-strength {
+            height: 4px; width: 100%; background: rgba(255,255,255,0.1);
+            border-radius: 2px; margin-top: 8px; overflow: hidden; display: flex; gap: 2px;
+        }
+        .strength-bar { height: 100%; flex: 1; background: transparent; transition: 0.3s; }
+        .req-list { font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; list-style: none; padding: 0; }
+        .req-list li { margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+        .req-list li.valid { color: var(--success); }
+        .req-list li.invalid { color: var(--danger); }
+        .req-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-visual" style="background-image:url('https://images.unsplash.com/photo-1574263867128-a3d88e1a8b44?w=1200&q=80')">
+            <div class="auth-visual-content">
+                <div class="logo-mark" style="width:48px;height:48px;margin-bottom:1rem" id="authLogo"></div>
+                <h1>Join RoadGuard AI</h1>
+                <p>Create your account and start scanning roads for hazards in seconds.</p>
+            </div>
+        </div>
+        <div class="auth-form-side">
+            <div class="auth-box glass-panel">
+                <h2 class="text-center mb-4">Create <span class="text-gradient">Account</span></h2>
+
+                <div id="alertBox" class="alert-box alert-danger"></div>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@email.com" required>
+                        <div class="validation-status" id="emailStatus">
+                            <span class="status-icon" id="emailIcon"></span>
+                            <span class="status-text" id="emailText"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" class="form-control" required>
+                        <div class="password-strength">
+                            <div id="strength-1" class="strength-bar"></div>
+                            <div id="strength-2" class="strength-bar"></div>
+                            <div id="strength-3" class="strength-bar"></div>
+                        </div>
+                        <ul class="req-list">
+                            <li id="req-len" class="invalid"><span class="req-dot"></span> Minimum 8 characters</li>
+                            <li id="req-upper" class="invalid"><span class="req-dot"></span> One uppercase letter</li>
+                            <li id="req-num" class="invalid"><span class="req-dot"></span> One number</li>
+                            <li id="req-spec" class="invalid"><span class="req-dot"></span> One special character (@, !, etc.)</li>
+                        </ul>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%">Create Account</button>
+                </form>
+
+                <p class="text-center mt-4" style="font-size:0.875rem;color:var(--text-muted)">
+                    Already registered? <a href="login.html" style="color:#93c5fd;font-weight:600;text-decoration:none">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/auth.js"></script>
+    <script>document.getElementById('authLogo').innerHTML = icon('logo');</script>
+</body>
+</html>

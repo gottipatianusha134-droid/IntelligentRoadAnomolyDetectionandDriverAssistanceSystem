@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadGuard AI - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page-wrap">
+    <div class="auth-page">
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <div class="logo-mark" style="width:48px;height:48px;margin-bottom:1rem" id="authLogo"></div>
+                <h1>Smarter roads.<br>Safer journeys.</h1>
+                <p>Detect potholes, cracks, and speed bumps with AI-powered computer vision trained for real road conditions.</p>
+            </div>
+        </div>
+        <div class="auth-form-side">
+            <div class="auth-box glass-panel">
+                <h2 class="text-center mb-4">RoadGuard <span class="text-gradient">AI</span></h2>
+                <p class="text-center text-muted mb-4">Sign in to your command center</p>
+
+                <div id="alertBox" class="alert-box alert-danger"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@email.com" required>
+                        <div class="validation-status" id="emailStatus">
+                            <span class="status-icon" id="emailIcon"></span>
+                            <span class="status-text" id="emailText"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem">Sign In</button>
+                </form>
+
+                <p class="text-center mt-4" style="font-size:0.875rem;color:var(--text-muted)">
+                    New user? <a href="register.html" style="color:#93c5fd;text-decoration:none;font-weight:600">Create account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('authLogo').innerHTML = icon('logo');
+        if (localStorage.getItem('token')) window.location.href = 'dashboard.html';
+    </script>
+</body>
+</html>
