@@ -1,0 +1,45 @@
+# RoadGuard AI Project Overview
+
+## About the Project
+RoadGuard AI is a full-stack road anomaly detection system built for detecting potholes, cracks, and speed bumps using computer vision. The project combines a user-facing frontend, a Node.js backend API, a Python ML inference service, and MongoDB persistence.
+
+## Main Components
+
+### Frontend
+- Located in `frontend/`
+- Static HTML pages: `login.html`, `register.html`, `dashboard.html`, `upload.html`, `camera.html`
+- JavaScript files power auth, uploads, live camera capture, UI layout, themes, and notifications
+
+### Backend
+- Located in `backend/`
+- Uses Express and Mongoose
+- Routes for auth, detection logging, ML proxy, and health checks
+- Serves static frontend files from the project root
+
+### ML Engine
+- Located in `ml-model/scripts/`
+- `inference_api.py` is a Flask-based prediction service
+- Uses YOLOv8 for object detection
+- Loads weights from `ml-model/train_results/road_anomaly_model/weights/`
+
+### Dataset and Training
+- Raw datasets are stored under `datasets1/`
+- Preprocessing scripts are in `ml-model/preprocessing/`
+- Training scripts are in `ml-model/scripts/`
+- Processed datasets are stored under `processed_dataset/` and `processed_subset/`
+
+## Workflow
+1. The frontend calls backend APIs.
+2. The backend validates auth and proxies image predictions to the ML service.
+3. The ML service returns detection results and annotated images.
+4. Detection records are stored in MongoDB for analytics and history.
+
+## Deployment
+- Use `start.ps1` to launch the backend and ML inference service.
+- `run_system.ps1` is an alternate orchestrator that clears ports and starts the full stack.
+
+## Why this repo is useful for interviews
+- Demonstrates end-to-end AI application development
+- Shows practical use of frontend, backend, and ML services
+- Includes auth, data persistence, and real-time inference
+- Separates concerns cleanly for maintainability

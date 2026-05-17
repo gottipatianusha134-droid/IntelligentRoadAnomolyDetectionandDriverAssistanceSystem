@@ -1,0 +1,29 @@
+# Node.js dependencies
+backend/node_modules/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.venv/
+venv/
+env/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large dataset directories and processed data
+datasets/
+datasets1/
+processed_dataset/
+processed_subset/
+
+# Generated files and temporary assets
+test_result.jpg
+yolov8n.pt
+*.log
+*.tmp
